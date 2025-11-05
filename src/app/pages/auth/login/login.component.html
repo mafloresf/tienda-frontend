@@ -1,0 +1,13 @@
+<div class="container mt-5 col-md-4">
+  <h3>Iniciar sesión</h3>
+
+  <form (ngSubmit)="submit()">
+    <input class="form-control mb-2" placeholder="Usuario" [(ngModel)]="username" name="username" required />
+    <input type="password" class="form-control mb-2" placeholder="Contraseña" [(ngModel)]="password" name="password" required />
+    <button class="btn btn-primary w-100" type="submit">Entrar</button>
+  </form>
+
+  @if (error) {
+    <div class="text-danger mt-2">{{ error }}</div>
+  }
+</div>

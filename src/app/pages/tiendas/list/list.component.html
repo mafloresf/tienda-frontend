@@ -1,0 +1,26 @@
+<div class="container mt-3">
+  <h3>Sucursales</h3>
+
+  @if (loading) {
+    <div>Cargando...</div>
+  } @else if (error) {
+    <div class="text-danger">{{ error }}</div>
+  } @else {
+    @if (tiendas.length === 0) {
+      <div>No hay tiendas</div>
+    } @else {
+      @for (t of tiendas; track t.idTienda) {
+        <div class="card p-3 mb-2">
+          <h5>{{ t.sucursal }}</h5>
+          <p>{{ t.direccion }}</p>
+          <a
+            [routerLink]="['/tiendas', t.idTienda, 'articulos']"
+            class="btn btn-outline-primary btn-sm"
+          >
+            Ver artículos
+          </a>
+        </div>
+      }
+    }
+  }
+</div>

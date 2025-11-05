@@ -1,0 +1,18 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Tienda</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" routerLink="/tiendas">Tiendas</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/carrito">Carrito</a></li>
+      </ul>
+
+      @if (auth.getToken()) {
+        <button class="btn btn-outline-secondary" (click)="auth.logout();">Salir</button>
+      } @else {
+        <a class="btn btn-outline-primary me-2" routerLink="/auth/login">Entrar</a>
+        <a class="btn btn-primary" routerLink="/auth/register">Registrar</a>
+      }
+    </div>
+  </div>
+</nav>

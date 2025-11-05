@@ -1,0 +1,13 @@
+<div class="container mt-3">
+  @if (!articulo) {
+    <div>Cargando...</div>
+  } @else {
+    <h3>{{ articulo.descripcion }}</h3>
+    <p>Codigo: {{ articulo.codigo }}</p>
+    <p>Precio: {{ articulo.precio | currency }}</p>
+    <p>Stock: {{ articulo.stock }}</p>
+    @if (articulo.imagen) {
+      <img [src]="articulo.imagen" class="img-fluid" alt="imagen" />
+    }
+  }
+</div>
